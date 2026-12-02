@@ -13,6 +13,7 @@ import {
   LogIn,
   Radio,
   Menu,
+  X,
 
   ChevronRight,
   Layers,
@@ -91,6 +92,24 @@ function App({ user, logout }) {
   const { assets, alerts, tasks, history, refresh, notice, ready } =
     useOperations(user.role !== "consumer");
   const [saving, busy] = useState(false);
+  const opener = React.useRef(null);
+  const closer = React.useRef(null);
+  useEffect(() => {
+    if (!menu) return;
+    const compact = matchMedia("(max-width: 950px)");
+    const close = () => setMenu(false);
+    const escape = e => { if (e.key === "Escape") close(); };
+    closer.current.focus();
+    compact.addEventListener("change", close);
+    window.addEventListener("keydown", escape);
+    if (!compact.matches) close();
+    return () => {
+      compact.removeEventListener("change", close);
+      window.removeEventListener("keydown", escape);
+      if (compact.matches) opener.current?.focus();
+      else document.querySelector("#workspace-nav [aria-current]")?.focus();
+    };
+  }, [menu]);
   useEffect(() => {
     const change = () => {
       setPage(current(allowed));
@@ -261,18 +280,24 @@ function App({ user, logout }) {
   ]);
   return (
     <div className="shell">
-      <aside className={menu ? "show" : ""}>
+      {menu && <div className="nav-shade" aria-hidden="true" onClick={() => setMenu(false)} />}
+      <aside id="workspace-nav" className={menu ? "show" : ""}
+        role={menu ? "dialog" : undefined} aria-modal={menu || undefined}
+        aria-label="Workspace navigation">
         <div className="brand">
           <b>
             <img src={logo} alt="" />
           </b>
           GridPulse
+          <button ref={closer} className="mobile" aria-label="Close navigation"
+            onClick={() => setMenu(false)}><X /></button>
         </div>
         <div className="navlabel">OPERATIONS</div>
         <nav>
           {allowed.map(([p, I]) => (
             <a
               key={p}
+              onClick={() => setMenu(false)}
               href={"#" + encodeURIComponent(p)}
               aria-current={page === p ? "page" : undefined}
             >
@@ -295,10 +320,13 @@ function App({ user, logout }) {
           </button>
         )}
       </aside>
-      <main>
+      <main inert={menu}>
         <header>
           <button
             className="mobile"
+            ref={opener}
+            aria-controls="workspace-nav"
+            aria-expanded={menu}
             aria-label="Toggle navigation"
             onClick={() => setMenu(!menu)}
           >

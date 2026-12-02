@@ -32,6 +32,37 @@ services:
         sync: false
       - key: GRIDPULSE_INITIAL_ADMIN_PASSWORD
         sync: false
+  - type: web
+    name: gridpulse-web
+    runtime: docker
+    dockerfilePath: ./Dockerfile.render
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
+      - key: DB_HOST
+        fromDatabase:
+          name: gridpulse-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: gridpulse-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: gridpulse-db
+          property: database
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: gridpulse-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: gridpulse-db
+          property: password
+      # Reuses the superuser already in gridpulse-db. For a fresh database,
+      # set GRIDPULSE_INITIAL_ADMIN_EMAIL and GRIDPULSE_INITIAL_ADMIN_PASSWORD privately.
 databases:
   - name: gridpulse-db
     plan: free
