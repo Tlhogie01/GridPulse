@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: gridpulse
+      POSTGRES_USER: gridpulse
+      POSTGRES_PASSWORD: local_test_only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gridpulse"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  backend:
+    build: ../backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/gridpulse
+      SPRING_DATASOURCE_USERNAME: gridpulse
+      SPRING_DATASOURCE_PASSWORD: local_test_only
+      SERVER_PORT: 8443
+      SERVER_SSL_ENABLED: "true"
+      SERVER_SSL_KEY_STORE: file:/tls/server.p12
+      SERVER_SSL_KEY_STORE_TYPE: PKCS12
+      SERVER_SSL_KEY_STORE_PASSWORD: local_test_only
+    volumes:
+      - ./local-test-tls:/tls:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+  frontend:
+    build: ../frontend
+    volumes:
+      - ./local-test-tls:/tls:ro
+      - ./nginx-test.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:18443:8443"
+    depends_on:
+      - backend
+

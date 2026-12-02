@@ -1,0 +1,36 @@
+.landing {
+  min-height: 100svh;
+  color: #f6fffc;
+  background: linear-gradient(90deg, #05252cf2, #062a31d4 45%, #09252c54),
+              linear-gradient(0deg, #071f27dd, transparent 56%);
+}
+.landing-inner { max-width: 1300px; padding: 0 clamp(20px, 6vw, 88px); margin: auto; }
+.public-nav, .place, .start, .step-icon { display: flex; align-items: center; }
+.public-nav { padding: 22px 0; justify-content: space-between; border-bottom: 1px solid #ffffff32; }
+.public-nav a { margin: 0; color: white; }
+.public-nav .brand { padding: 0; background: transparent; }
+.public-login, .start { border-radius: 999px; font-weight: 650; text-decoration: none; }
+.public-login { padding: 9px 18px; background: #0b3239b0; border: 1px solid #ffffff65; }
+.intro { padding: clamp(56px, 9vh, 112px) 0 64px; }
+.place { gap: 7px; color: #c0f5e6; font-weight: 600; margin: 0 0 20px; }
+.intro h1 { font-size: clamp(39px, 5.4vw, 78px); letter-spacing: -.055em; line-height: 1.06; }
+.intro h1 span { color: #99efd5; }
+.summary { max-width: 560px; color: #e3f0ef; font-size: clamp(16px, 1.45vw, 20px); line-height: 1.6; margin: 24px 0 30px; }
+.start { width: fit-content; gap: 23px; padding: 15px 24px; background: #a4f1d8; color: #08342f; font-size: 16px; }
+.start:hover { background: #c6ffec; }
+.landing .process { padding: clamp(22px,3vw,40px); border-radius: 30px; color:#15363b; background: #f2fff9ec; backdrop-filter: blur(16px); }
+.process h2 { font-size: 24px; }
+.process ol { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; }
+.process li + li { padding-left: 28px; border-left: 1px solid #bed9d4; }
+.step-icon { color: #116c64; gap: 9px; font-weight: 650; }
+.process h3 { font-size: 18px; font-weight: 700; margin: 14px 0 6px; }
+.process p { margin: 0; max-width: 36ch; color: #36565c; }
+.landing footer { max-width: 81ch; padding: 8px 0 28px; color:#ddedeb; }
+@media(max-width:700px) {
+  .process ol { grid-template-columns: 1fr; gap: 20px; }
+  .process li + li { border: 0; border-top: 1px solid #bed9d4; padding: 18px 0 0; }
+  .intro { padding: 44px 0; }
+  .public-nav .brand { font-size: 21px; }
+  .public-login { padding: 8px 12px; gap: 5px; }
+}
+.landing .engineer-guide { background: #103a42ed; color: #effff9; border-color: #7fb2ac80; } .engineer-guide svg { color: #99efd5; } .engineer-guide p { color: #d7eae7; } .engineer-guide .source-note { max-width: none; margin-top: 24px; font-size: 13px; }

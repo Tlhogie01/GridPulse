@@ -1,0 +1,10 @@
+{
+  "verified_register_map": false,
+  "host": "127.0.0.1",
+  "port": 502,
+  "unit_id": 1,
+  "asset": "REPLACE-WITH-TRANSFORMER-ID",
+  "loading": {"function": 3, "address": 0, "encoding": "uint16", "scale": 1},
+  "oil_temperature": {"function": 3, "address": 0, "encoding": "int16", "scale": 1}
+}
+

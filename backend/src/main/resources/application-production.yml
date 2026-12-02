@@ -1,0 +1,12 @@
+server:
+  servlet:
+    session:
+      timeout: 20m
+      tracking-modes: cookie
+      cookie:
+        secure: true
+        http-only: true
+        same-site: lax
+spring:
+  datasource:
+    password: ${SPRING_DATASOURCE_PASSWORD}
