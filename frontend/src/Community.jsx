@@ -30,13 +30,16 @@ export function Community({ review, assets, readOnly = false }) {
     const timer=setInterval(check,30000);
     return ()=>clearInterval(timer);
   },[review]);
+  const [locating,setLocating] = useState(false);
   function locate(){
     if(!navigator.geolocation){setMessage("Location is unavailable on this device.");return;}
     setMessage("Requesting location permission…");
+    setLocating(true);
     navigator.geolocation.getCurrentPosition(p=>{
+      setLocating(false);
       setCoordinates({latitude:p.coords.latitude,longitude:p.coords.longitude});
       setMessage("Location added. The closest mapped transformer will be suggested.");
-    },()=>setMessage("Location was not available. You can still submit the report."),{enableHighAccuracy:true,timeout:15000});
+    },()=>{setLocating(false);setMessage("Location unavailable. You can still submit the report.");},{enableHighAccuracy:true,timeout:15000});
   }
   async function submit(e) {
     e.preventDefault();
@@ -139,7 +142,10 @@ export function Community({ review, assets, readOnly = false }) {
               Optional photo · JPEG or PNG, up to 500 KB
               <input name="photo" type="file" accept="image/jpeg,image/png" />
             </label>
-            <button className="primary">Submit report</button>
+            <small>Optional. Use your location only at the fault site. GridPulse saves the coordinates with your report for transformer matching and nearby warnings.</small>
+            {coordinates ? <button type="button" onClick={()=>{setCoordinates(null);setMessage("Location removed.");}}>Remove location</button>
+              : <button type="button" disabled={locating} onClick={locate}>Use my location</button>}
+            <button className="primary" disabled={locating}>Submit report</button>
           </form>
         </section>
       )}
