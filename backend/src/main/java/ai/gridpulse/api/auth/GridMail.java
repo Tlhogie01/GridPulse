@@ -12,10 +12,13 @@ class GridMail {
     private final JavaMailSenderImpl sender = new JavaMailSenderImpl();
     private final String from;
     private final URI frontend;
+    private final GmailDelivery gmail;
     GridMail(
             @Value("${SMTP_HOST:}") String host, @Value("${SMTP_PORT:587}") int port,
             @Value("${SMTP_USERNAME:}") String username, @Value("${SMTP_PASSWORD:}") String password,
-            @Value("${SMTP_FROM:}") String from, @Value("${GRIDPULSE_WEB_URL:http://127.0.0.1:5173/}") URI frontend) {
+            @Value("${SMTP_FROM:}") String from, @Value("${GRIDPULSE_WEB_URL:http://127.0.0.1:5173/}") URI frontend,
+            GmailDelivery gmail) {
+        this.gmail=gmail;
         this.from=from;
         this.frontend=frontend;
         sender.setHost(host);
@@ -37,7 +40,9 @@ class GridMail {
 
     boolean configured() {
         boolean local="127.0.0.1".equals(frontend.getHost()) || "localhost".equals(frontend.getHost());
-        return !(sender.getHost().isBlank() || sender.getUsername().isBlank() || sender.getPassword().isBlank()
+        boolean delivery = gmail.selected() ? gmail.ready()
+            : !sender.getHost().isBlank() && !sender.getUsername().isBlank() && !sender.getPassword().isBlank();
+        return !(!delivery
             || from.isBlank() || frontend.getHost()==null || frontend.getUserInfo()!=null
             || !("https".equals(frontend.getScheme()) || (local && "http".equals(frontend.getScheme()))));
     }
@@ -45,6 +50,11 @@ class GridMail {
     URI link(String route) { return frontend.resolve("#"+route); }
 
     void send(String address, String subject, String text) {
+        if (!configured()) throw new IllegalStateException("Email is paused");
+        if (gmail.selected()) {
+            gmail.send(from,address,subject,text);
+            return;
+        }
         var message=new SimpleMailMessage();
         message.setFrom(from);
         message.setTo(address);

@@ -1,3 +1,4 @@
+GRIDPULSE_WEB_URL: https://gridpulse-web-32g0.onrender.com/
 server:
   port: ${PORT:10000}
   servlet:

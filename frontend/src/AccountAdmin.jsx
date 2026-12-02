@@ -42,8 +42,8 @@ export function AccountAdmin() {
       {mail && (
         <p>
           {mail.configured
-            ? "Account email is configured."
-            : "Account email is paused. Configure SMTP and the website URL to send notifications."}{" "}
+            ? "Email settings are present. Check the recipient’s inbox to confirm delivery."
+            : "Account email is paused. Check the sender, website URL and mail credentials. On Render Free, use the Gmail API."}{" "}
           Queued notifications at last refresh: {mail.queued}.
         </p>
       )}
