@@ -266,7 +266,7 @@ function App({ user, logout }) {
           <b>
             <img src={logo} alt="" />
           </b>
-          GridPulse <small>AI</small>
+          GridPulse
         </div>
         <div className="navlabel">OPERATIONS</div>
         <nav>
@@ -794,6 +794,7 @@ createRoot(document.getElementById("root")).render(
     </AuthGate>
   </>,
 );
+
 
 
 

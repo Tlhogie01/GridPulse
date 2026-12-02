@@ -13,7 +13,7 @@ export function Landing({ signedIn }) {
     <main className="landing">
       <div className="landing-inner">
         <nav className="public-nav" aria-label="Main">
-          <a href="#home" className="brand"><b><img src={logo} alt="" /></b> GridPulse <small>AI</small></a>
+          <a href="#home" className="brand"><b><img src={logo} alt="" /></b> GridPulse</a>
           <a className="public-login" href={signedIn ? "#Dashboard" : "#sign-in"}>
             {signedIn ? "Open workspace" : "Sign in"} <ArrowUpRight size={17} />
           </a>
@@ -44,6 +44,7 @@ export function Landing({ signedIn }) {
     </main>
   );
 }
+
 
 
 

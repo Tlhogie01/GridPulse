@@ -38,7 +38,7 @@ export function Recovery({route, onComplete}) {
   }
 
   return <main className="auth-shell"><section className="auth-card">
-    <div className="brand"><b><Zap/></b> GridPulse AI</div>
+    <div className="brand"><b><Zap/></b> GridPulse</div>
     <h1>{resetting ? "Choose a new password" : "Forgot password?"}</h1>
     {invalid ? <p>This link has expired or is invalid. <a className="auth-route-link" href="#forgot-password">Request a new link</a></p> :
      !requested && <form onSubmit={submit}>
@@ -55,3 +55,4 @@ export function Recovery({route, onComplete}) {
     <p className="auth-switch"><a className="auth-route-link" href="#sign-in">Back to sign in</a></p>
   </section></main>;
 }
+

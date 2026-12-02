@@ -123,7 +123,7 @@ export function AuthGate({ children }) {
           <b>
             <img src={logo} alt="" />
           </b>
-          GridPulse AI
+          GridPulse
         </div>
         <h1>{register ? "Create an account" : "Welcome back"}</h1>
         <p>
@@ -203,4 +203,5 @@ export function AuthGate({ children }) {
     </main>
   );
 }
+
 
