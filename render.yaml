@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: gridpulse-ai
+    name: gridpulse
     runtime: docker
     dockerfilePath: ./Dockerfile.render
     plan: free
